@@ -37,7 +37,7 @@ async function runVerification() {
         setStatus("Verification completed successfully.");
 
       
-        console.log("Verification:", result);
+        
 
     } catch (error) {
         console.error("Verification error:", error);
