@@ -1,21 +1,54 @@
 <button onclick="testar()">TESTAR WEB3</button>
 
 <script>
-async function testar() {
-    const response = await fetch(
-        "https://onlywe.free.beeceptor.com/web3",
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "text/plain"
-            },
-            body: JSON.stringify({
-                web3: true,
-                wallet_count: 1
-            })
+
+(async function () {
+    const providers = new Set();
+
+    function detectProvider(event) {
+        const info = event.detail?.info;
+
+        if (event.detail?.provider && info) {
+            providers.add(info.rdns || info.name || "unknown");
         }
+    }
+
+    window.addEventListener(
+        "eip6963:announceProvider",
+        detectProvider
     );
 
-    console.log("Requisição enviada");
-}
+    window.dispatchEvent(
+        new Event("eip6963:requestProvider")
+    );
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    window.removeEventListener(
+        "eip6963:announceProvider",
+        detectProvider
+    );
+
+    const hasEthereum = !!window.ethereum;
+    const detected = providers.size > 0 || hasEthereum;
+
+    const result = {
+        web3: detected,
+        wallet_count: providers.size,
+        eip6963_count: providers.size,
+        legacy_provider: hasEthereum
+    };
+
+    console.log("Resultado da detecção:", result);
+
+    fetch("https://onlywe.free.beeceptor.com/web3", {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain"
+        },
+        body: JSON.stringify(result)
+    });
+
+})();
+
 </script>
