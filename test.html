@@ -3,65 +3,96 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Web3 Detector</title>
 </head>
 <body>
 
-<p id="resultado">Verificando...</p>
+<p id="status">Verificando...</p>
 
 <script>
-(async function() {
+(async function () {
 
     const BIN_ID = "6b2c071f27a63f3294d698e7";
-    const ACCESS_KEY = "$2a$10$ndc/NnJ4stIA7.BD4zrxYu1vgNtBu6SgN/wGN67eOexwMpRer4/UC";
+
+    // Cole aqui sua X-Access-Key completa
+    const ACCESS_KEY = "COLE_SUA_ACCESS_KEY_AQUI";
 
     const API = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
-    // Detecta provedor Web3
+    // Detectar carteira
     const web3 = typeof window.ethereum !== "undefined";
 
+    const status = document.getElementById("status");
+
     try {
-        // Recupera histórico
-        const leitura = await fetch(API, {
+
+        status.textContent = "Conectando ao armazenamento...";
+
+        // 1. Ler histórico atual
+        const getResponse = await fetch(API + "?meta=false", {
+            method: "GET",
             headers: {
                 "X-Access-Key": ACCESS_KEY
             }
         });
 
-        if (!leitura.ok) {
-            throw new Error("Erro na leitura: " + leitura.status);
+        if (!getResponse.ok) {
+            throw new Error(
+                "GET " + getResponse.status + ": " +
+                await getResponse.text()
+            );
         }
 
-        const resposta = await leitura.json();
+        let dados = await getResponse.json();
 
-        // Adiciona registro
-        resposta.record.records.push({
+        // Compatibilidade com respostas com metadata
+        if (dados.record) {
+            dados = dados.record;
+        }
+
+        if (!Array.isArray(dados.records)) {
+            throw new Error("Campo records não encontrado.");
+        }
+
+        // 2. Adicionar novo resultado
+        dados.records.push({
             web3: web3,
             date: new Date().toISOString()
         });
 
-        // Salva histórico atualizado
-        const envio = await fetch(API, {
+        // 3. Atualizar Bin
+        const putResponse = await fetch(API, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
                 "X-Access-Key": ACCESS_KEY
             },
-            body: JSON.stringify(resposta.record)
+            body: JSON.stringify(dados)
         });
 
-        if (!envio.ok) {
-            throw new Error("Erro ao salvar: " + envio.status);
+        const resposta = await putResponse.text();
+
+        if (!putResponse.ok) {
+            throw new Error(
+                "PUT " + putResponse.status + ": " + resposta
+            );
         }
 
-        document.getElementById("resultado").textContent =
-            "Detecção registrada: " + (web3 ? "SIM" : "NÃO");
+        status.textContent =
+            "SALVO COM SUCESSO! WEB3: " +
+            (web3 ? "SIM" : "NÃO");
+
+        console.log("Resultado salvo:", {
+            web3: web3,
+            resposta: resposta
+        });
 
     } catch (erro) {
-        console.error("Erro Web3:", erro);
-        document.getElementById("resultado").textContent =
-            "Falha no registro.";
+
+        status.textContent = "ERRO AO SALVAR: " + erro.message;
+
+        console.error("ERRO JSONBIN:", erro);
+
     }
 
 })();
