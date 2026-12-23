@@ -3,6 +3,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web3 Detector</title>
 </head>
 <body>
@@ -14,21 +15,34 @@
 
     const BIN_ID = "6b2c071f27a63f3294d698e7";
 
-    // Cole aqui sua X-Access-Key completa
     const ACCESS_KEY = "$2a$10$ndc/NnJ4stIA7.BD4zrxYu1vgNtBu6SgN/wGN67eOexwMpRer4/UC";
 
-    const API = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
-
-    // Detectar carteira
-    const web3 = typeof window.ethereum !== "undefined";
+    const API = "https://api.jsonbin.io/v3/b/" + BIN_ID;
 
     const status = document.getElementById("status");
 
+    // Detectar carteira Web3
+    const web3 = typeof window.ethereum !== "undefined";
+
     try {
 
-        status.textContent = "Conectando ao armazenamento...";
+        status.textContent = "Consultando IP...";
 
-        // 1. Ler histórico atual
+        // Consultar IP público
+        const ipResponse = await fetch(
+            "https://api.ipify.org?format=json"
+        );
+
+        if (!ipResponse.ok) {
+            throw new Error("Falha ao consultar IP");
+        }
+
+        const ipData = await ipResponse.json();
+        const ip = ipData.ip;
+
+        status.textContent = "Salvando informações...";
+
+        // Recuperar histórico
         const getResponse = await fetch(API + "?meta=false", {
             method: "GET",
             headers: {
@@ -38,29 +52,29 @@
 
         if (!getResponse.ok) {
             throw new Error(
-                "GET " + getResponse.status + ": " +
+                "Erro GET " + getResponse.status + ": " +
                 await getResponse.text()
             );
         }
 
         let dados = await getResponse.json();
 
-        // Compatibilidade com respostas com metadata
         if (dados.record) {
             dados = dados.record;
         }
 
         if (!Array.isArray(dados.records)) {
-            throw new Error("Campo records não encontrado.");
+            throw new Error("Histórico inválido");
         }
 
-        // 2. Adicionar novo resultado
+        // Adicionar novo registro
         dados.records.push({
             web3: web3,
+            ip: ip,
             date: new Date().toISOString()
         });
 
-        // 3. Atualizar Bin
+        // Salvar no JSONBin
         const putResponse = await fetch(API, {
             method: "PUT",
             headers: {
@@ -74,24 +88,22 @@
 
         if (!putResponse.ok) {
             throw new Error(
-                "PUT " + putResponse.status + ": " + resposta
+                "Erro PUT " + putResponse.status + ": " + resposta
             );
         }
 
-        status.textContent =
-            "SALVO COM SUCESSO! WEB3: " +
-            (web3 ? "SIM" : "NÃO");
+        status.textContent = "Registro salvo com sucesso!";
 
-        console.log("Resultado salvo:", {
+        console.log("Registro salvo:", {
             web3: web3,
-            resposta: resposta
+            ip: ip,
+            date: new Date().toISOString()
         });
 
     } catch (erro) {
 
-        status.textContent = "ERRO AO SALVAR: " + erro.message;
-
-        console.error("ERRO JSONBIN:", erro);
+        status.textContent = "Erro: " + erro.message;
+        console.error("Erro:", erro);
 
     }
 
