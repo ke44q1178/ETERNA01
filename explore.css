@@ -1,0 +1,71 @@
+[hidden]{display:none!important}
+.exploreSection{scroll-margin-top:18px}
+.gameFrame{border:1px solid #3b566a;border-radius:17px;overflow:hidden;background:linear-gradient(140deg,#172b3b,#101d2a);box-shadow:0 16px 45px #0003}
+.gameHeader,.gameHud,.viewerHead,.viewerFoot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.gameHeader{padding:16px 20px;border-bottom:1px solid var(--line)}
+.gameKicker{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;font-weight:750;color:var(--mint)}
+.gameHeader h3{font:500 27px/1.2 var(--serif);color:#f1dfb9}
+.sceneSelect{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.sceneSelect select,.smallButton,.directionPad button{color:var(--text);background:#172a3c;border:1px solid #476075;border-radius:8px;padding:8px 12px;font:inherit}
+.sceneSelect select{max-width:100%}
+.canvasWrap{position:relative;background:#102332}
+#gameCanvas{display:block;width:100%;height:clamp(330px,42vw,530px);touch-action:manipulation;cursor:crosshair}
+#gameCanvas:focus-visible{outline:3px solid var(--mint);outline-offset:-3px}
+.gameOverlay{position:absolute;inset:0;display:grid;place-items:center;background:#0b1a28a1;pointer-events:none}
+.gameOverlay>div{pointer-events:auto;text-align:center;background:#102232e8;border:1px solid #7a7357;border-radius:15px;padding:23px 28px;box-shadow:0 14px 45px #0005}
+.gameOverlay h3{font:500 30px/1.2 var(--serif);color:#f2dfb8;margin:5px 0}
+.gameOverlay p{color:var(--muted);font-size:14px;margin-bottom:15px}
+.gameHud{padding:13px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.progressBlock{display:flex;align-items:center;gap:12px;color:var(--mint);font-size:13px}
+.progressBlock progress{width:130px;height:9px;accent-color:var(--mint)}
+.gameActions,.directionPad{display:flex;gap:8px;flex-wrap:wrap}
+.smallButton,.directionPad button{cursor:pointer;font-size:13px;font-weight:650}
+.smallButton:hover,.directionPad button:hover{border-color:var(--mint);background:#254154}
+.gameHelp{padding:12px 20px 17px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.gameHelp p:first-child{color:#e6d4ad;font-weight:650;margin-bottom:3px}
+kbd{display:inline-block;border:1px solid #486175;border-radius:4px;padding:0 4px;background:#203346;color:#e7f0f3;font:600 11px/1.5 var(--sans)}
+.demoNote{color:var(--muted);font-size:13px;margin-top:10px}
+.directionPad{display:none;margin-top:10px}
+.directionPad button{font-size:20px;min-width:44px;min-height:40px;padding:3px 9px;touch-action:none}
+.sceneGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sceneCard{display:block;text-align:left;padding:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--surface);color:var(--text);cursor:pointer;transition:border-color .18s,transform .18s}
+.sceneCard:hover{border-color:var(--mint);transform:translateY(-2px)}
+.sceneCard canvas,.sceneViewer canvas{display:block;width:100%;height:auto;background:#102332}
+.sceneCaption{display:block;padding:13px 16px}
+.sceneCaption b,.sceneCaption small{display:block}
+.sceneCaption b{font:500 22px/1.25 var(--serif);color:#f1dfb9}
+.sceneCaption small{font-size:13px;color:var(--muted);margin-top:4px}
+.sceneViewer{width:min(850px,calc(100vw - 28px));max-height:92vh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid #496378;border-radius:15px;padding:0;box-shadow:0 20px 70px #0008}
+.sceneViewer::backdrop{background:#050c16c9;backdrop-filter:blur(4px)}
+.viewerHead,.viewerFoot{padding:12px 17px}
+.viewerHead h2{color:var(--gold);font-size:25px}
+.viewerFoot{justify-content:end}
+@media(max-width:1120px){
+ .headerInner{flex-wrap:wrap;padding-block:12px;gap:10px}
+ .js .menuToggle{display:block}
+ .js #mainNav{display:none;width:100%;padding:5px 0}
+ .js #mainNav.isOpen{display:flex;flex-wrap:wrap}
+}
+@media(max-width:680px){
+ .gameHeader{align-items:start;flex-direction:column;padding:13px}
+ .gameHud,.gameHelp{padding:12px 13px}
+ .sceneGallery{grid-template-columns:1fr}
+ .directionPad{display:flex}
+ .gameOverlay>div{padding:14px 18px}
+ .gameOverlay h3{font-size:24px}
+}
+@media(pointer:coarse){.directionPad{display:flex}}
+.sceneCard img,.sceneViewer img{display:block;width:100%;height:auto;background:#102332}
+.guideIntro{padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#172c3c,#101d2a)}
+.guideIntro h2{color:#f0e0bd;font-size:clamp(26px,3vw,38px);margin:5px 0 8px}
+.guideIntro p{color:var(--muted);max-width:850px}
+.guideSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.guideSteps div{border-top:1px solid #4a6070;padding:9px 0 0}
+.guideSteps b,.guideSteps span{display:block}
+.guideSteps b{color:var(--gold);font-size:14px}
+.guideSteps span{color:var(--muted);font-size:13px}
+@media(max-width:680px){.guideSteps{grid-template-columns:1fr;gap:7px}.guideIntro{padding:17px}}
+.archive figure{margin:0;max-width:620px}
+.archive figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.archive figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+#gameCanvas{background:#102332 url(scene-0.svg) center/cover no-repeat}

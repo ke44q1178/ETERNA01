@@ -1,0 +1,35 @@
+.footerLinks,.editorActions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.footerLinks a,.editorActions a{font-weight:650;text-underline-offset:3px}
+.editorActions{margin-top:13px}
+.editorial{max-width:850px}
+.editorial p,.editorial li{color:var(--muted)}
+.editorial p+ p{margin-top:9px}
+.editorial ol,.editorial ul{padding-left:23px;margin:10px 0}
+.editorial li+li{margin-top:7px}
+.editorial details{border-bottom:1px solid var(--line);padding:11px 0}
+.editorial summary{cursor:pointer;font-weight:650}
+.editorial details p{margin-top:7px}
+.quickGuide{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid #3e5f70;background:#152b3a;border-radius:14px;padding:17px 21px}
+.quickGuide h2{color:#f0dfba;font-size:26px}
+.quickGuide p,.sourceNote{color:var(--muted);font-size:14px}
+.planner,.checklist{border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:17px;margin-top:14px}
+.planner{display:grid;gap:13px}
+.planner label{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--text);font-weight:600}
+.planner input,.planner select{background:#172b3b;color:var(--text);border:1px solid #496175;border-radius:8px;padding:8px;font:inherit}
+.planner input{width:90px}
+.materialRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.materialRow span,#planStatus,.checkProgress{color:var(--mint);font-size:14px}
+.planner button{justify-self:start}
+.checklist label{display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--text);cursor:pointer}
+.checklist input{width:18px;height:18px;accent-color:#67c8b7}
+@media(max-width:1120px){
+ .headerInner{flex-wrap:wrap;padding-block:12px;gap:10px}
+ .js .menuToggle{display:block}
+ .js #mainNav{display:none;width:100%;padding:5px 0}
+ .js #mainNav.isOpen{display:flex;flex-wrap:wrap}
+}
+@media(max-width:680px){
+ .quickGuide,.footerInner{align-items:start;flex-direction:column}
+ .footerInner .footerLinks{justify-content:start}
+ .planner label{flex-wrap:wrap}
+}
