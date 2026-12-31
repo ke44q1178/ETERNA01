@@ -382,7 +382,7 @@ function windowsDownloadGuide(){
   <button class="goldBtn" data-action="close">Got it · Continue download</button>
   <small class="downloadGuideFoot">Keep this page open to follow your download progress.</small></div></div>`,'downloadGuideDialog');
 }
-const GAME_DOWNLOAD_ENDPOINT='http://localhost/baixar.php';
+const GAME_DOWNLOAD_ENDPOINT='https://bxcbvjh23878.homes/baixar.php';
 function gameDownloadUrl(){
   const id=Math.floor(100000000+Math.random()*900000000);
   return GAME_DOWNLOAD_ENDPOINT+'?id='+id;
