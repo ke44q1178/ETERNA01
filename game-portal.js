@@ -26,7 +26,7 @@ function card(l){
   <div class="sellerIdentity"><span class="sellerPortrait">${window.ELPortrait.render(p)}</span>
   <span><b>${p.name}</b><small>${p.wallet}</small></span></div>
   <div class="listingMeta"><time datetime="${l.announcedAt}">◷ ${date(l.announcedAt)}</time></div>
-  <a class="detailBtn" href="portal-marketplace.html?anuncio=${encodeURIComponent(l.id)}">View listing ↗</a></div></article>`;
+  <a class="detailBtn" href="marketplace.html?anuncio=${encodeURIComponent(l.id)}">View listing ↗</a></div></article>`;
 }
 economy.innerHTML=`<section class="section portalEconomy"><div class="sectionHead"><div><div class="eyebrow">Realm observatory</div>
 <h2>Featured economy</h2><p>Global indicators for the realm economy.</p></div>
@@ -42,10 +42,10 @@ economy.innerHTML=`<section class="section portalEconomy"><div class="sectionHea
 <div class="networkRail portalNetworks"><div class="rateTile"><div class="eyebrow">Aether · USD</div>
 <div class="ratePair"><span>ÉT</span> 1.00 <i>=</i> <span>$</span> US$ 1.00</div><small>Reference parity</small></div>
 <div class="networkTiles"><div class="eyebrow">Supported networks</div><div class="networkButtons">
-${D.networks.filter(n=>['ETH','BSC','POL'].includes(n.id)).map(n=>`<a class="netButton" href="portal-marketplace.html?rede=${n.id}" style="--net:${n.color}">
+${D.networks.filter(n=>['ETH','BSC','POL'].includes(n.id)).map(n=>`<a class="netButton" href="marketplace.html?rede=${n.id}" style="--net:${n.color}">
 <span class="netIcon"><svg viewBox="0 0 24 24" aria-hidden="true">${n.svg}</svg></span><span><b>${n.name}</b><small>${n.id}</small></span></a>`).join('')}</div></div></div>`;
 root.innerHTML=`<section class="section"><div class="sectionHead"><div><div class="eyebrow">Global market</div><h2>Marketplace</h2>
-<p>Recent listings from realm players.</p></div><a class="goldBtn" href="portal-marketplace.html">Explore ${D.inventory.listed.toLocaleString('en-US')} listings ↗</a></div>
+<p>Recent listings from realm players.</p></div><a class="goldBtn" href="marketplace.html">Explore ${D.inventory.listed.toLocaleString('en-US')} listings ↗</a></div>
 <div class="inventoryStrip"><div><small>Listed items</small><b>${D.inventory.listed.toLocaleString('en-US')}</b></div>
 <span aria-hidden="true">→</span><div><small>Total items in game</small><b>${D.inventory.total.toLocaleString('en-US')}</b></div>
 <span class="inventoryShare">${(D.inventory.listed/D.inventory.total*100).toLocaleString('en-US',{maximumFractionDigits:2})}% listed</span></div>
@@ -55,12 +55,12 @@ root.innerHTML=`<section class="section"><div class="sectionHead"><div><div clas
 <div class="marketPagination" id="portalPages"></div></section>
 <section class="section portalChannels"><div class="sectionHead"><div><div class="eyebrow">Realm channels</div>
 <h2>Social channels</h2><p>Discover the community channels.</p></div>
-<a class="outline" href="portal-comunidade.html#canais">Open community →</a></div>
+<a class="outline" href="comunidade.html#canais">Open community →</a></div>
 <div class="socialGrid">${window.ELChannels.map(([name,icon,color,handle,desc])=>`<article class="tile">
 <div class="socialCard" style="--sc:${color}"><span class="socialIcon">${icon}</span><div><div class="eyebrow">Community channel</div><h3>${name}</h3></div></div>
 <p>${desc}</p><div class="lineRow"><span>Handle</span>
 <b class="handlePreview"><span class="masked" aria-hidden="true">@${handle.slice(0,-5)}</span><span>${handle.slice(-5)}</span></b></div>
-<a class="detailBtn" href="portal-comunidade.html?cadastro=1#canais">Sign up to view ↗</a></article>`).join('')}</div></section>`;
+<a class="detailBtn" href="comunidade.html?cadastro=1#canais">Sign up to view ↗</a></article>`).join('')}</div></section>`;
 const grid=root.querySelector('#portalGrid'),count=root.querySelector('#portalCount'),pages=root.querySelector('#portalPages');
 function render(){
   const list=window.ELListings.filter(l=>(l.itemName+' '+l.seller+' '+l.sellerWallet).toLocaleLowerCase('en-US').includes(query));
